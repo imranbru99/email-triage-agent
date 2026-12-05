@@ -4,6 +4,19 @@ AI Email Triage + Draft Reply Agent for a professional, an assistant, and an adm
 
 There is no mailbox OAuth and no paid model API. A future provider sync is meant to enqueue the same `MAIL_TRIAGE` job this app already runs.
 
+Website: https://imrandev.bd
+
+## Features
+
+- **Paste capture.** Add a letter with sender, subject, and body. It lands in the inbox for that signed-in desk. Nothing is pulled from Gmail, Outlook, or IMAP.
+- **Keyword rules.** Each rule stores a keyword, a label, a priority, and an active flag. Inactive rules are ignored. The match with the highest priority is the one that sticks.
+- **Five labels.** Urgent, finance, scheduling, newsletter, and personal. The inbox filters by label and by priority, and the admin charts count the same fields.
+- **Draft from the question.** Formal, friendly, or brief. The body is a greeting, an answer to the first question-mark sentence, and a sign-off that uses your name, title, and signature.
+- **Approve into Sent.** Approving a waiting draft marks it approved and files a sent copy with the subject prefixed Re:. Discard leaves the original letter where it is.
+- **Snooze and archive.** Snooze moves a letter out of the inbox until the next morning at 8. Archive files it away. Either pile can return to the inbox.
+- **Flags and the queue.** autoTriageEnabled and autoDraftEnabled gate automatic labeling and drafting. Admins enqueue a MAIL_TRIAGE job. npm run jobs works the pending rows.
+- **Roles, audit, export.** Permissions live in the database. Staff cannot edit roles or delete users. The audit log records the change. CSV export downloads the mail table.
+
 ## Stack
 
 - Next.js 15 App Router, React 19, TypeScript
